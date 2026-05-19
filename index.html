@@ -1,0 +1,1568 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Gender Studies — Field Notes</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,300;9..144,400;9..144,500;9..144,700;9..144,900&family=JetBrains+Mono:wght@400;500;700&family=Inter+Tight:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root {
+  --ink: #1a1612;
+  --paper: #f5efe4;
+  --paper-deep: #ebe2d1;
+  --rust: #b8451f;
+  --rust-deep: #8a2f12;
+  --olive: #5c6b3a;
+  --gold: #c69b3d;
+  --plum: #5d2848;
+  --teal: #1f5a5a;
+  --muted: #6b5d4a;
+  --line: #2a221b;
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  font-family: 'Inter Tight', sans-serif;
+  background: var(--paper);
+  color: var(--ink);
+  line-height: 1.6;
+  background-image:
+    radial-gradient(circle at 20% 30%, rgba(184, 69, 31, 0.04) 0%, transparent 50%),
+    radial-gradient(circle at 80% 70%, rgba(92, 107, 58, 0.04) 0%, transparent 50%);
+  min-height: 100vh;
+}
+
+/* Grain overlay */
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 1;
+  opacity: 0.4;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='3'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.08'/%3E%3C/svg%3E");
+}
+
+.container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 2rem;
+  position: relative;
+  z-index: 2;
+}
+
+/* ============ MASTHEAD ============ */
+.masthead {
+  padding: 3rem 0 2rem;
+  border-bottom: 2px solid var(--ink);
+  position: relative;
+}
+
+.masthead-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  letter-spacing: 0.15em;
+  color: var(--muted);
+  margin-bottom: 2rem;
+}
+
+.masthead-top span:nth-child(2) {
+  display: flex;
+  gap: 1.5rem;
+}
+
+.dot {
+  display: inline-block;
+  width: 8px;
+  height: 8px;
+  background: var(--rust);
+  border-radius: 50%;
+  margin-right: 0.4rem;
+  animation: pulse 2s infinite;
+}
+
+@keyframes pulse {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.3; }
+}
+
+.title {
+  font-family: 'Fraunces', serif;
+  font-size: clamp(3rem, 9vw, 7.5rem);
+  font-weight: 900;
+  line-height: 0.85;
+  letter-spacing: -0.04em;
+  font-variation-settings: "opsz" 144;
+}
+
+.title em {
+  font-style: italic;
+  font-weight: 300;
+  color: var(--rust);
+}
+
+.subtitle {
+  font-family: 'Fraunces', serif;
+  font-size: 1.25rem;
+  font-style: italic;
+  color: var(--muted);
+  margin-top: 1.5rem;
+  max-width: 600px;
+}
+
+/* ============ QUICK NAV ============ */
+.quick-nav {
+  padding: 3rem 0;
+  border-bottom: 2px solid var(--ink);
+}
+
+.nav-label {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.7rem;
+  text-transform: uppercase;
+  letter-spacing: 0.2em;
+  color: var(--muted);
+  margin-bottom: 1.5rem;
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.nav-label::after {
+  content: '';
+  flex: 1;
+  height: 1px;
+  background: var(--ink);
+  opacity: 0.3;
+}
+
+.nav-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 1rem;
+}
+
+.nav-card {
+  background: var(--paper-deep);
+  border: 1.5px solid var(--ink);
+  padding: 1.5rem;
+  text-decoration: none;
+  color: var(--ink);
+  transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  min-height: 140px;
+  position: relative;
+  overflow: hidden;
+}
+
+.nav-card::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: var(--ink);
+  transform: translateY(100%);
+  transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+  z-index: 0;
+}
+
+.nav-card:hover::before { transform: translateY(0); }
+.nav-card:hover { color: var(--paper); }
+.nav-card:hover .nav-num { color: var(--rust); }
+
+.nav-card > * { position: relative; z-index: 1; }
+
+.nav-num {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.75rem;
+  color: var(--rust);
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  transition: color 0.3s;
+}
+
+.nav-title {
+  font-family: 'Fraunces', serif;
+  font-size: 1.5rem;
+  font-weight: 500;
+  line-height: 1.05;
+  letter-spacing: -0.02em;
+  margin-top: 1rem;
+}
+
+.nav-arrow {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.7rem;
+  margin-top: 0.75rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+/* ============ SECTIONS ============ */
+.section {
+  padding: 6rem 0 4rem;
+  border-bottom: 2px solid var(--ink);
+  scroll-margin-top: 2rem;
+}
+
+.section-marker {
+  display: flex;
+  align-items: baseline;
+  gap: 1.5rem;
+  margin-bottom: 2rem;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  letter-spacing: 0.2em;
+}
+
+.marker-num {
+  font-family: 'Fraunces', serif;
+  font-size: 4rem;
+  font-weight: 900;
+  font-style: italic;
+  line-height: 1;
+  color: var(--rust);
+}
+
+.marker-label {
+  color: var(--muted);
+  border-top: 1.5px solid var(--ink);
+  padding-top: 0.5rem;
+  flex: 1;
+}
+
+.section-title {
+  font-family: 'Fraunces', serif;
+  font-size: clamp(2.5rem, 6vw, 4.5rem);
+  font-weight: 700;
+  line-height: 0.95;
+  letter-spacing: -0.03em;
+  margin-bottom: 1rem;
+  max-width: 900px;
+}
+
+.section-title em {
+  font-style: italic;
+  font-weight: 300;
+}
+
+.section-intro {
+  font-family: 'Fraunces', serif;
+  font-size: 1.35rem;
+  font-style: italic;
+  color: var(--muted);
+  margin-bottom: 3rem;
+  max-width: 750px;
+  line-height: 1.4;
+}
+
+/* Section accent colors */
+#environment .marker-num { color: var(--olive); }
+#communication .marker-num { color: var(--rust); }
+#speech-styles .marker-num { color: var(--plum); }
+#inclusion .marker-num { color: var(--teal); }
+#leadership .marker-num { color: var(--gold); }
+
+/* ============ CONTENT BLOCKS ============ */
+.block {
+  margin-bottom: 3rem;
+  position: relative;
+}
+
+.block-head {
+  display: flex;
+  align-items: baseline;
+  gap: 1rem;
+  margin-bottom: 1.25rem;
+  padding-bottom: 0.75rem;
+  border-bottom: 1px solid var(--ink);
+}
+
+.block-symbol {
+  font-family: 'Fraunces', serif;
+  font-weight: 900;
+  font-size: 1.5rem;
+  color: var(--rust);
+  font-style: italic;
+}
+
+.block-title {
+  font-family: 'Fraunces', serif;
+  font-size: 1.75rem;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  line-height: 1.1;
+  flex: 1;
+}
+
+.block-body {
+  font-size: 1rem;
+  line-height: 1.7;
+  color: var(--ink);
+}
+
+.block-body p { margin-bottom: 1rem; }
+
+/* Lead paragraph */
+.lead {
+  font-family: 'Fraunces', serif;
+  font-size: 1.15rem;
+  line-height: 1.5;
+  color: var(--ink);
+  margin-bottom: 1.5rem;
+  padding-left: 1rem;
+  border-left: 3px solid var(--rust);
+}
+
+/* Two-column grid for parallel concepts */
+.duo {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1.5rem;
+  margin: 1.5rem 0;
+}
+
+@media (max-width: 700px) {
+  .duo { grid-template-columns: 1fr; }
+}
+
+.duo-card {
+  background: var(--paper-deep);
+  padding: 1.5rem;
+  border-left: 3px solid var(--ink);
+}
+
+.duo-card.accent-rust { border-color: var(--rust); }
+.duo-card.accent-olive { border-color: var(--olive); }
+.duo-card.accent-plum { border-color: var(--plum); }
+.duo-card.accent-teal { border-color: var(--teal); }
+.duo-card.accent-gold { border-color: var(--gold); }
+
+.duo-label {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.7rem;
+  text-transform: uppercase;
+  letter-spacing: 0.15em;
+  color: var(--muted);
+  margin-bottom: 0.5rem;
+}
+
+.duo-title {
+  font-family: 'Fraunces', serif;
+  font-size: 1.25rem;
+  font-weight: 700;
+  margin-bottom: 0.5rem;
+  line-height: 1.2;
+}
+
+.duo-text {
+  font-size: 0.95rem;
+  line-height: 1.6;
+}
+
+/* Three column grid */
+.trio {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1rem;
+  margin: 1.5rem 0;
+}
+
+@media (max-width: 800px) {
+  .trio { grid-template-columns: 1fr; }
+}
+
+/* Key term highlighting */
+.key {
+  font-weight: 700;
+  color: var(--rust-deep);
+  border-bottom: 2px solid var(--rust);
+  padding-bottom: 1px;
+}
+
+/* Definition list */
+.deflist {
+  margin: 1.5rem 0;
+}
+
+.deflist-item {
+  display: grid;
+  grid-template-columns: 200px 1fr;
+  gap: 2rem;
+  padding: 1.25rem 0;
+  border-bottom: 1px dashed rgba(26, 22, 18, 0.25);
+}
+
+.deflist-item:last-child { border-bottom: none; }
+
+@media (max-width: 700px) {
+  .deflist-item { grid-template-columns: 1fr; gap: 0.5rem; }
+}
+
+.deflist-term {
+  font-family: 'Fraunces', serif;
+  font-weight: 700;
+  font-size: 1.2rem;
+  color: var(--ink);
+  font-style: italic;
+}
+
+.deflist-def {
+  font-size: 0.98rem;
+  line-height: 1.6;
+}
+
+/* Bullet list */
+.blist {
+  list-style: none;
+  margin: 1rem 0;
+}
+
+.blist li {
+  position: relative;
+  padding-left: 2rem;
+  margin-bottom: 0.85rem;
+  line-height: 1.6;
+}
+
+.blist li::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 0.65rem;
+  width: 1rem;
+  height: 1px;
+  background: var(--rust);
+}
+
+.blist strong {
+  font-weight: 700;
+  color: var(--ink);
+}
+
+/* Numbered list */
+.nlist {
+  list-style: none;
+  counter-reset: nlist;
+  margin: 1.5rem 0;
+}
+
+.nlist li {
+  counter-increment: nlist;
+  position: relative;
+  padding-left: 3rem;
+  margin-bottom: 1.25rem;
+  line-height: 1.6;
+}
+
+.nlist li::before {
+  content: counter(nlist, decimal-leading-zero);
+  position: absolute;
+  left: 0;
+  top: 0;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.85rem;
+  font-weight: 700;
+  color: var(--rust);
+  background: var(--paper-deep);
+  padding: 0.15rem 0.4rem;
+  letter-spacing: 0.05em;
+}
+
+/* Pull quote */
+.pullquote {
+  font-family: 'Fraunces', serif;
+  font-size: 1.5rem;
+  font-style: italic;
+  font-weight: 300;
+  line-height: 1.3;
+  color: var(--ink);
+  padding: 2rem;
+  margin: 2rem 0;
+  border-top: 2px solid var(--ink);
+  border-bottom: 2px solid var(--ink);
+  position: relative;
+}
+
+.pullquote::before {
+  content: '"';
+  position: absolute;
+  top: -1.5rem;
+  left: 1rem;
+  font-size: 6rem;
+  font-weight: 900;
+  color: var(--rust);
+  background: var(--paper);
+  padding: 0 0.5rem;
+  line-height: 1;
+}
+
+.pullquote-cite {
+  display: block;
+  margin-top: 1rem;
+  font-family: 'JetBrains Mono', monospace;
+  font-style: normal;
+  font-size: 0.75rem;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+/* Stat callout */
+.stat {
+  display: inline-block;
+  font-family: 'Fraunces', serif;
+  font-size: 3.5rem;
+  font-weight: 900;
+  line-height: 1;
+  color: var(--rust);
+  margin-right: 1rem;
+  vertical-align: middle;
+}
+
+.stat-block {
+  background: var(--ink);
+  color: var(--paper);
+  padding: 2rem;
+  margin: 2rem 0;
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 1.5rem;
+  align-items: center;
+}
+
+.stat-block .stat { color: var(--gold); font-size: 5rem; }
+
+.stat-block-text {
+  font-family: 'Fraunces', serif;
+  font-size: 1.15rem;
+  line-height: 1.4;
+}
+
+/* Case study box */
+.case {
+  background: var(--paper-deep);
+  border: 1.5px solid var(--ink);
+  padding: 2rem;
+  margin: 2rem 0;
+  position: relative;
+}
+
+.case::before {
+  content: 'CASE STUDY';
+  position: absolute;
+  top: -0.6rem;
+  left: 1.5rem;
+  background: var(--ink);
+  color: var(--paper);
+  padding: 0.25rem 0.75rem;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.7rem;
+  letter-spacing: 0.2em;
+}
+
+.case-title {
+  font-family: 'Fraunces', serif;
+  font-size: 1.5rem;
+  font-weight: 700;
+  margin-bottom: 1rem;
+  font-style: italic;
+}
+
+/* Takeaway box */
+.takeaway {
+  background: var(--ink);
+  color: var(--paper);
+  padding: 2rem;
+  margin: 2rem 0;
+  position: relative;
+}
+
+.takeaway::before {
+  content: '★ KEY TAKEAWAY';
+  display: block;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.75rem;
+  letter-spacing: 0.2em;
+  color: var(--gold);
+  margin-bottom: 0.75rem;
+}
+
+.takeaway-text {
+  font-family: 'Fraunces', serif;
+  font-size: 1.2rem;
+  line-height: 1.45;
+}
+
+/* Back to top */
+.back-top {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  letter-spacing: 0.15em;
+  color: var(--muted);
+  text-decoration: none;
+  margin-top: 2rem;
+  padding: 0.5rem 1rem;
+  border: 1px solid var(--ink);
+  transition: all 0.2s;
+}
+
+.back-top:hover {
+  background: var(--ink);
+  color: var(--paper);
+}
+
+/* Footer */
+.footer {
+  padding: 4rem 0 3rem;
+  text-align: center;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  letter-spacing: 0.15em;
+  color: var(--muted);
+}
+
+.footer-line {
+  width: 60px;
+  height: 2px;
+  background: var(--rust);
+  margin: 0 auto 1.5rem;
+}
+
+/* Final summary section special styling */
+.summary-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 1.5rem;
+  margin: 2rem 0;
+}
+
+.summary-card {
+  background: var(--paper-deep);
+  padding: 1.75rem;
+  border-top: 4px solid var(--rust);
+  transition: transform 0.3s;
+}
+
+.summary-card:hover {
+  transform: translateY(-4px);
+}
+
+.summary-card h4 {
+  font-family: 'Fraunces', serif;
+  font-size: 1.3rem;
+  font-weight: 700;
+  margin-bottom: 0.75rem;
+  line-height: 1.15;
+}
+
+.summary-card p {
+  font-size: 0.95rem;
+  line-height: 1.55;
+}
+
+/* Reading time / metadata */
+.meta-strip {
+  display: flex;
+  gap: 2rem;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.7rem;
+  text-transform: uppercase;
+  letter-spacing: 0.15em;
+  color: var(--muted);
+  margin-bottom: 1rem;
+}
+
+.meta-strip span {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+}
+
+.meta-dot {
+  width: 6px;
+  height: 6px;
+  background: var(--rust);
+  display: inline-block;
+}
+
+/* TOC sticky indicator on scroll */
+.section-anchor {
+  position: absolute;
+  top: 2rem;
+  right: 0;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.7rem;
+  letter-spacing: 0.2em;
+  color: var(--muted);
+  writing-mode: vertical-rl;
+  text-orientation: mixed;
+  text-transform: uppercase;
+}
+</style>
+</head>
+<body>
+
+<div class="container">
+
+  <!-- ============ MASTHEAD ============ -->
+  <header class="masthead">
+    <div class="masthead-top">
+      <span><span class="dot"></span>GENDER STUDIES — FIELD NOTES</span>
+      <span>
+        <span>VOL. 01</span>
+        <span>FIVE CHAPTERS</span>
+        <span>STUDY GUIDE</span>
+      </span>
+    </div>
+    <h1 class="title">
+      Gender,<br>
+      <em>structure</em> &amp;<br>
+      society.
+    </h1>
+    <p class="subtitle">
+      A consolidated reader spanning environment, communication, inclusion, and leadership —
+      organized for clarity, designed for retention.
+    </p>
+  </header>
+
+  <!-- ============ QUICK NAV ============ -->
+  <nav class="quick-nav">
+    <div class="nav-label">Quick Navigation — Jump To Section</div>
+    <div class="nav-grid">
+      <a href="#environment" class="nav-card">
+        <div class="nav-num">CHAPTER 01</div>
+        <div class="nav-title">Gender &amp; Environment</div>
+        <div class="nav-arrow">→ READ</div>
+      </a>
+      <a href="#communication" class="nav-card">
+        <div class="nav-num">CHAPTER 02</div>
+        <div class="nav-title">Gender &amp; Communication</div>
+        <div class="nav-arrow">→ READ</div>
+      </a>
+      <a href="#speech-styles" class="nav-card">
+        <div class="nav-num">CHAPTER 03</div>
+        <div class="nav-title">Speech Styles</div>
+        <div class="nav-arrow">→ READ</div>
+      </a>
+      <a href="#inclusion" class="nav-card">
+        <div class="nav-num">CHAPTER 04</div>
+        <div class="nav-title">Gender &amp; Inclusion</div>
+        <div class="nav-arrow">→ READ</div>
+      </a>
+      <a href="#leadership" class="nav-card">
+        <div class="nav-num">CHAPTER 05</div>
+        <div class="nav-title">Gender &amp; Leadership</div>
+        <div class="nav-arrow">→ READ</div>
+      </a>
+    </div>
+  </nav>
+
+  <!-- ============ SECTION 01: ENVIRONMENT ============ -->
+  <section class="section" id="environment">
+    <div class="section-marker">
+      <span class="marker-num">01</span>
+      <span class="marker-label">Chapter One · Environment &amp; Sustainability</span>
+    </div>
+    <h2 class="section-title">Gender &amp; the <em>Environment</em></h2>
+    <p class="section-intro">
+      Environmental challenges are not gender-neutral. Society's enforcement of gender norms shapes
+      how we interact with the planet — and who pays the price when it breaks.
+    </p>
+
+    <!-- Objectives -->
+    <div class="block">
+      <div class="block-head">
+        <span class="block-symbol">§</span>
+        <h3 class="block-title">Session Objectives</h3>
+      </div>
+      <div class="block-body">
+        <ul class="blist">
+          <li><strong>Understand Connections:</strong> Explore how gender and the environment are fundamentally connected through social, economic, and cultural systems.</li>
+          <li><strong>Different Perspectives:</strong> Learn how viewing environmental issues through a gender lens asks different questions and broadens our analysis.</li>
+          <li><strong>Consumption Patterns:</strong> Examine the relationship between gender, consumption behaviors, and environmental impact.</li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- Key Challenges -->
+    <div class="block">
+      <div class="block-head">
+        <span class="block-symbol">§</span>
+        <h3 class="block-title">Key Global Environmental Challenges</h3>
+      </div>
+      <div class="block-body">
+        <p class="lead">Environmental challenges are widely recognized as critical issues requiring urgent international attention and coordinated action.</p>
+        <ul class="blist">
+          <li><strong>Climate Change —</strong> Rising temperatures, shifting precipitation patterns, and extreme weather events threatening ecosystems and communities worldwide.</li>
+          <li><strong>Biodiversity Loss —</strong> Rapid decline of species in forests, oceans, and other ecosystems due to habitat destruction and pollution.</li>
+          <li><strong>Natural Disasters —</strong> Increasing frequency and intensity of floods, earthquakes, hurricanes, and other catastrophic events.</li>
+          <li><strong>Pollution —</strong> Contamination of water sources, air quality degradation, and toxic chemicals affecting health and ecosystems.</li>
+          <li><strong>Waste Disposal —</strong> Mounting challenges in managing solid waste, plastic pollution, and toxic byproducts of industrial processes.</li>
+          <li><strong>Population Growth —</strong> Expanding human populations placing increasing demands on finite natural resources and ecosystems.</li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- Biodiversity -->
+    <div class="block">
+      <div class="block-head">
+        <span class="block-symbol">§</span>
+        <h3 class="block-title">Why Biodiversity Matters</h3>
+      </div>
+      <div class="block-body">
+        <div class="stat-block">
+          <div class="stat">80%</div>
+          <div class="stat-block-text">of the human food supply comes from just 20 kinds of plants — yet humans utilize approximately <strong>40,000 species</strong> for food, clothing, and shelter.</div>
+        </div>
+        <div class="duo">
+          <div class="duo-card accent-olive">
+            <div class="duo-label">Pillar 01</div>
+            <div class="duo-title">Food Security</div>
+            <p class="duo-text">Biodiversity provides the essential variety of foods that sustain global populations and nutritional needs.</p>
+          </div>
+          <div class="duo-card accent-olive">
+            <div class="duo-label">Pillar 02</div>
+            <div class="duo-title">Human Health</div>
+            <p class="duo-text">Medicines derived from nature are used by 80% of the world's population, especially in developing countries.</p>
+          </div>
+          <div class="duo-card accent-olive">
+            <div class="duo-label">Pillar 03</div>
+            <div class="duo-title">Industry</div>
+            <p class="duo-text">Biological sources provide fiber, oils, dyes, rubber, timber, and paper essential to modern economies.</p>
+          </div>
+          <div class="duo-card accent-olive">
+            <div class="duo-label">Pillar 04</div>
+            <div class="duo-title">Culture</div>
+            <p class="duo-text">Inspires recreation, art, music, and writing — enriching human experience and cultural identity.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Gender Lens -->
+    <div class="block">
+      <div class="block-head">
+        <span class="block-symbol">§</span>
+        <h3 class="block-title">Why Explore Sustainability Through a Gender Lens?</h3>
+      </div>
+      <div class="block-body">
+        <p class="lead"><strong>Different Vulnerabilities:</strong> Society's understanding and enforcement of gender norms profoundly influence how we interact with the environment in diverse and often unequal ways. Men and women are differently positioned in terms of both their vulnerabilities to environmental change and their capacity to respond.</p>
+        <p><strong>The Interwoven Nature of Gender and Environment:</strong> Environmental scholarship and policy making often treats environmental damage as a gender-neutral phenomenon. This masks the complexity of human-nature connections and overlooks critical differences in how policies affect women and men. Recognizing gender dimensions reveals more nuanced pathways to environmental solutions.</p>
+
+        <h4 style="font-family: 'Fraunces', serif; font-size: 1.4rem; font-weight: 700; margin: 2rem 0 1rem;">Implications for Human Well-Being</h4>
+        <ul class="blist">
+          <li><strong>Survival Issues:</strong> The repercussions of environmental change are often survival issues for those in vulnerable regions, affecting basic needs like water, food, and shelter.</li>
+          <li><strong>Increased Labor Burden:</strong> Women must travel farther from home to collect water or fuelwood as resources become scarce.</li>
+          <li><strong>Environmental Refugees:</strong> Women face unique experiences as displaced persons fleeing environmental catastrophes.</li>
+          <li><strong>Food Insecurity:</strong> Women suffer food insecurity in greater numbers than men due to gender inequalities.</li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- Consumption -->
+    <div class="block">
+      <div class="block-head">
+        <span class="block-symbol">§</span>
+        <h3 class="block-title">Consumption &amp; Environmental Challenges</h3>
+      </div>
+      <div class="block-body">
+        <div class="duo">
+          <div class="duo-card accent-olive">
+            <div class="duo-label">Benefits</div>
+            <div class="duo-title">The Upside</div>
+            <p class="duo-text">High consumption levels relate to advances in health and material comfort. Education, healthcare, and economic opportunities extend lifespans.</p>
+          </div>
+          <div class="duo-card accent-rust">
+            <div class="duo-label">Costs</div>
+            <div class="duo-title">The Downside</div>
+            <p class="duo-text">High consumption simultaneously creates substantial environmental costs through resource extraction and pollution.</p>
+          </div>
+        </div>
+
+        <h4 style="font-family: 'Fraunces', serif; font-size: 1.4rem; font-weight: 700; margin: 2rem 0 1rem;">The Gendered Nature of Consumption</h4>
+        <p>The gendered nature of consumption allows us to examine the nexus between masculinity/femininity and consumption patterns. Socially conditioned roles and responsibilities influence what and how we consume.</p>
+        <ol class="nlist">
+          <li><strong>Social Conditioning —</strong> Gender roles shape expectations about appropriate consumption behaviors.</li>
+          <li><strong>Market Influence —</strong> Multiple actors actively shape ideas about femininity and masculinity.</li>
+          <li><strong>Consumption Patterns —</strong> These influences directly affect the consumption of specific products and services.</li>
+        </ol>
+
+        <div class="case">
+          <div class="case-title">Communist &amp; Post-Communist Bulgaria</div>
+          <p><strong>Communist Era:</strong> State propaganda promoted "ideals of revolutionary femininity" that deliberately limited access to beauty products. Women were systematically convinced that fashion and beauty were irrelevant to their identities as productive members of society.</p>
+          <p style="margin-top: 1rem;"><strong>Post-Communist Era:</strong> A dramatic reversal occurred. Large-scale economic restructuring introduced competitive labor markets that demanded new gender performances. Women faced pressure to conform to emerging beauty standards, with beauty products positioned as essential job requirements.</p>
+          <p style="margin-top: 1rem; font-style: italic;"><strong>Conclusion:</strong> Consumption patterns are fundamentally not gender-neutral.</p>
+        </div>
+
+        <h4 style="font-family: 'Fraunces', serif; font-size: 1.4rem; font-weight: 700; margin: 2rem 0 1rem;">The Marketing of Gender — Product Differentiation</h4>
+        <ul class="blist">
+          <li><strong>Product Segmentation:</strong> Soap and body wash, once gender-neutral, now exist in "men's" and "women's" versions with distinct packaging.</li>
+          <li><strong>Visual Signaling:</strong> "Men's" products feature dark-colored packaging while "women's" versions use light colors — artificial distinctions despite identical formulations.</li>
+          <li><strong>Price Discrimination:</strong> Analysis reveals nearly identical ingredients, yet "women's" versions frequently command higher prices.</li>
+          <li><strong>Consumer Impact:</strong> Marketing strategies encourage purchasing duplicate products, doubling household expenses for functionally identical goods.</li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- Sustainable Consumption -->
+    <div class="block">
+      <div class="block-head">
+        <span class="block-symbol">§</span>
+        <h3 class="block-title">Understanding Sustainable Consumption</h3>
+      </div>
+      <div class="block-body">
+        <p class="lead"><strong>Core Definition:</strong> A framework for using goods and services in ways that enhance current quality of life without compromising the ability of future generations to meet their own needs.</p>
+        <p style="margin-bottom: 1rem;"><strong>The Virtuous Circle (EU Model):</strong></p>
+        <div class="trio">
+          <div class="duo-card accent-olive">
+            <div class="duo-label">Step 01</div>
+            <div class="duo-title">Improve Products</div>
+            <p class="duo-text">Enhance environmental performance throughout entire product lifecycles.</p>
+          </div>
+          <div class="duo-card accent-olive">
+            <div class="duo-label">Step 02</div>
+            <div class="duo-title">Stimulate Demand</div>
+            <p class="duo-text">Promote better products and production technologies.</p>
+          </div>
+          <div class="duo-card accent-olive">
+            <div class="duo-label">Step 03</div>
+            <div class="duo-title">Inform Choices</div>
+            <p class="duo-text">Simplify labeling to help consumers make better decisions.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Two Perspectives -->
+    <div class="block">
+      <div class="block-head">
+        <span class="block-symbol">§</span>
+        <h3 class="block-title">Who Is Responsible? Two Perspectives</h3>
+      </div>
+      <div class="block-body">
+        <div class="duo">
+          <div class="duo-card accent-rust">
+            <div class="duo-label">Perspective 01</div>
+            <div class="duo-title">Individualization of Responsibility</div>
+            <p class="duo-text"><strong>Concept:</strong> Consumption behavior is framed as personal responsibility — recycling, behavioral change, green purchasing.</p>
+            <p class="duo-text" style="margin-top: 0.75rem;"><strong>Critique:</strong> While empowering on the surface, this mainstream framing obscures systemic barriers and corporate accountability. Ignores structural constraints.</p>
+          </div>
+          <div class="duo-card accent-teal">
+            <div class="duo-label">Perspective 02</div>
+            <div class="duo-title">Systemic Change Required</div>
+            <p class="duo-text"><strong>Concept:</strong> Consumption systems cross international boundaries; individual strategies alone cannot address structural problems.</p>
+            <p class="duo-text" style="margin-top: 0.75rem;"><strong>Required Actions:</strong> Address production, distribution, consumption, and disposal at corporate and policy levels.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Greenwashing -->
+    <div class="block">
+      <div class="block-head">
+        <span class="block-symbol">§</span>
+        <h3 class="block-title">The Problem of Greenwashing</h3>
+      </div>
+      <div class="block-body">
+        <p class="lead"><strong>Definition:</strong> When corporations make environmental friendliness part of their public image without adopting genuine commitments to sustainability. It exploits consumer desire for sustainable options while maintaining business-as-usual practices.</p>
+        <p style="margin-bottom: 1rem;"><strong>Common Tactics:</strong></p>
+        <ul class="blist">
+          <li><strong>Surface-Level Changes:</strong> Cosmetic claims without substantive operational or supply chain modifications.</li>
+          <li><strong>Marketing:</strong> Heavy investment in "green" branding while maintaining harmful production practices.</li>
+          <li><strong>Selective Disclosure:</strong> Highlighting minor environmental improvements while obscuring larger negative impacts.</li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- Takeaways -->
+    <div class="takeaway">
+      <div class="takeaway-text">
+        Meaningful environmental progress requires addressing <em>global consumption systems</em> rather than focusing exclusively on individual behavior. Corporate environmental claims frequently represent image management rather than substantive commitment to sustainability.
+      </div>
+    </div>
+
+    <a href="#top" class="back-top">↑ Back to top</a>
+  </section>
+
+  <!-- ============ SECTION 02: COMMUNICATION ============ -->
+  <section class="section" id="communication">
+    <div class="section-marker">
+      <span class="marker-num">02</span>
+      <span class="marker-label">Chapter Two · Verbal Communication</span>
+    </div>
+    <h2 class="section-title">Gender &amp; <em>Communication</em></h2>
+    <p class="section-intro">
+      Language is one of our most complex symbol systems — it reflects culture, reinforces values,
+      and quietly decides who gets to be the default and who gets to be the exception.
+    </p>
+    <div class="meta-strip">
+      <span><span class="meta-dot"></span>Source: Julia Wood, <em>Gendered Lives</em>, 8th Ed. (2018)</span>
+      <span><span class="meta-dot"></span>Mandatory Reading</span>
+    </div>
+
+    <!-- Male Generic Language -->
+    <div class="block">
+      <div class="block-head">
+        <span class="block-symbol">§</span>
+        <h3 class="block-title">How Male Generic Language Excludes Women</h3>
+      </div>
+      <div class="block-body">
+        <p class="lead">Language is one of our most complex symbol systems; it reflects and reinforces cultural views and values about gender.</p>
+        <p><strong>The Illusion of Inclusion:</strong> Male generic language seems to include both women and men, but practically refers only to men. Common examples: <em>businessman, spokesman, mailman, mankind</em>, and using "he" to refer to everyone.</p>
+
+        <h4 style="font-family: 'Fraunces', serif; font-size: 1.3rem; font-weight: 700; margin: 1.75rem 0 1rem;">Cultural Reflections in Language</h4>
+        <div class="deflist">
+          <div class="deflist-item">
+            <div class="deflist-term">"Man and wife"</div>
+            <div class="deflist-def">"Man" remains an individual, whereas "wife" is defined entirely by her relationship to the man.</div>
+          </div>
+          <div class="deflist-item">
+            <div class="deflist-term">"Bob babysat his son"</div>
+            <div class="deflist-def">The word "babysat" implies the father is performing a special, usually paid service. Society rarely describes a mother as "babysitting" her own kids.</div>
+          </div>
+          <div class="deflist-item">
+            <div class="deflist-term">"Freshmen"</div>
+            <div class="deflist-def">Unless referring to an all-male school, this term linguistically erases first-year female students.</div>
+          </div>
+        </div>
+        <p style="margin-top: 1rem;"><strong>The Pushback:</strong> Some argue inclusive language (he/she/they) is just "political correctness," but research shows male generic language <span class="key">actively silences women</span>.</p>
+      </div>
+    </div>
+
+    <!-- Standard vs Exception -->
+    <div class="block">
+      <div class="block-head">
+        <span class="block-symbol">§</span>
+        <h3 class="block-title">Men as the Standard, Women as the Exception</h3>
+      </div>
+      <div class="block-body">
+        <p><strong>Spotlighting:</strong> The practice of unnecessarily highlighting a person's sex in their professional title.</p>
+        <p style="margin-top: 0.75rem;"><strong>Examples:</strong> "Lady doctor" or "woman lawyer."</p>
+        <p style="margin-top: 0.75rem;"><strong>Impact:</strong> This defines women as the exception in professional occupations and reinforces the cultural idea that men are the standard or default.</p>
+      </div>
+    </div>
+
+    <!-- Definition differently -->
+    <div class="block">
+      <div class="block-head">
+        <span class="block-symbol">§</span>
+        <h3 class="block-title">How Language Defines Men and Women Differently</h3>
+      </div>
+      <div class="block-body">
+        <div class="duo">
+          <div class="duo-card accent-rust">
+            <div class="duo-label">Women</div>
+            <div class="duo-title">Defined by Appearance</div>
+            <p class="duo-text">Frequently defined by their appearance or relationships with others (dependents, minors).</p>
+          </div>
+          <div class="duo-card accent-teal">
+            <div class="duo-label">Men</div>
+            <div class="duo-title">Defined by Accomplishment</div>
+            <p class="duo-text">Typically defined by their activities, accomplishments, or professional positions.</p>
+          </div>
+        </div>
+        <p style="margin-top: 1.5rem;"><strong>Media Example:</strong> Sports coverage of women often focuses on their appearance rather than athletic skills, whereas stories about male athletes focus on their physical abilities.</p>
+        <p style="margin-top: 0.75rem;"><strong>Devaluation:</strong> Language continues to devalue females and femininity by trivializing, deprecating, and diminishing women.</p>
+      </div>
+    </div>
+
+    <!-- What's in a name -->
+    <div class="block">
+      <div class="block-head">
+        <span class="block-symbol">§</span>
+        <h3 class="block-title">What's in a Name?</h3>
+      </div>
+      <div class="block-body">
+        <ul class="blist">
+          <li><strong>Historical Context (US):</strong> In the 1970s, states were divided on whether women were legally required to assume their husbands' last names. Only resolved in 1975.</li>
+          <li><strong>Social Pressure:</strong> Research shows some men question a woman's commitment if she doesn't adopt her partner's name.</li>
+        </ul>
+        <h4 style="font-family: 'Fraunces', serif; font-size: 1.3rem; font-weight: 700; margin: 1.5rem 0 0.75rem;">Factors Influencing the Decision</h4>
+        <ul class="blist">
+          <li>Value attached to heritage and tradition</li>
+          <li>Importance of professional identity</li>
+          <li>Desire for a new personal identity</li>
+          <li>Views of marriage/family and practical legal issues</li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- Awareness -->
+    <div class="block">
+      <div class="block-head">
+        <span class="block-symbol">§</span>
+        <h3 class="block-title">Language Shapes Awareness &amp; Perceptions</h3>
+      </div>
+      <div class="block-body">
+        <ul class="blist">
+          <li><strong>The Power of Naming:</strong> We name things that matter to us. Naming creates awareness and drives social change.</li>
+          <li><strong>Evolving Language:</strong> When existing language is inadequate, we change it. Modifying language changes how we see ourselves and shapes cultural meaning.</li>
+          <li><strong>Organizing Perception (Stereotyping):</strong> Language generalizes an entire class based on a few members. Example — stereotyping women as uninterested in sports causes us to overlook female athletes and fans.</li>
+          <li><strong>Harmful Binaries:</strong> Women stereotyped as emotional and weak; men as rational and strong.</li>
+          <li><strong>Distorting Reality:</strong> Women's logical arguments dismissed as "emotional." Assertive women labeled "arrogant" or "rude." Emotional men labeled "wimps."</li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- Androgyny -->
+    <div class="block">
+      <div class="block-head">
+        <span class="block-symbol">§</span>
+        <h3 class="block-title">The Androgynous Alternative</h3>
+      </div>
+      <div class="block-body">
+        <p class="lead"><strong>Defining Androgyny:</strong> Possessing qualities the culture defines as both masculine and feminine, instead of limiting oneself to just one sex-typed category.</p>
+        <p><strong>Characteristics:</strong> Both assertive AND sensitive; both ambitious AND compassionate.</p>
+        <div class="duo" style="margin-top: 1.5rem;">
+          <div class="duo-card accent-plum">
+            <div class="duo-label">Benefit 01</div>
+            <div class="duo-title">Personal</div>
+            <p class="duo-text">Higher self-esteem and better personal adjustment than strictly sex-typed individuals.</p>
+          </div>
+          <div class="duo-card accent-plum">
+            <div class="duo-label">Benefit 02</div>
+            <div class="duo-title">Professional / Social</div>
+            <p class="duo-text">More successful, flexible, and effective in interacting with diverse people and adapting to various situations.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="pullquote">
+      Beyond expressing cultural views, language is the primary tool we use to express our own gendered identities — how we actively perform masculinity and femininity in daily life.
+      <span class="pullquote-cite">— Identity Performance</span>
+    </div>
+
+    <a href="#top" class="back-top">↑ Back to top</a>
+  </section>
+
+  <!-- ============ SECTION 03: SPEECH STYLES ============ -->
+  <section class="section" id="speech-styles">
+    <div class="section-marker">
+      <span class="marker-num">03</span>
+      <span class="marker-label">Chapter Three · Mandatory Reading</span>
+    </div>
+    <h2 class="section-title">Masculine &amp; Feminine <em>Speech Styles</em></h2>
+    <p class="section-intro">
+      Males and females are typically socialized into subtly different speech communities. Misunderstandings
+      arise when people operate by different conversational rules — without realizing it.
+    </p>
+
+    <!-- Speech communities -->
+    <div class="block">
+      <div class="block-head">
+        <span class="block-symbol">§</span>
+        <h3 class="block-title">Gendered Speech Communities</h3>
+      </div>
+      <div class="block-body">
+        <ul class="blist">
+          <li><strong>Expressing Identity:</strong> Beyond expressing cultural views, language is the primary way we express gendered identities.</li>
+          <li><strong>Speech Community Definition:</strong> A group sharing norms about communication — goals, strategies, and ways of interpreting messages.</li>
+          <li><strong>The Root of Misunderstanding:</strong> Complications and misunderstandings naturally arise when people of different genders operate by different conversational rules.</li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- The big comparison -->
+    <div class="block">
+      <div class="block-head">
+        <span class="block-symbol">§</span>
+        <h3 class="block-title">Feminine vs. Masculine Speech — Side by Side</h3>
+      </div>
+      <div class="block-body">
+        <div class="duo">
+          <div class="duo-card accent-plum">
+            <div class="duo-label">Feminine Style</div>
+            <div class="duo-title">Talk = Essence of Relationships</div>
+            <p class="duo-text">People socialized in feminine speech communities (most women and some men) view talk as the fundamental essence of relationships.</p>
+          </div>
+          <div class="duo-card accent-teal">
+            <div class="duo-label">Masculine Style</div>
+            <div class="duo-title">Talk = Tool for Goals</div>
+            <p class="duo-text">Masculine speech communities regard talk as a way to accomplish concrete goals, exert control, preserve independence, and enhance status.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Feminine details -->
+    <div class="block">
+      <div class="block-head">
+        <span class="block-symbol">✿</span>
+        <h3 class="block-title">Feminine Speech Styles — The Seven Features</h3>
+      </div>
+      <div class="block-body">
+        <ol class="nlist">
+          <li><strong>Establish &amp; Maintain Relationships —</strong> Communication is the primary tool used to connect. Language fosters support, closeness, and mutual understanding.</li>
+          <li><strong>Establishing Equality —</strong> Communicators strive for symmetry by matching experiences ("I've felt just like that, too"). Conversations follow an interactive, participatory pattern where voices interweave rather than a rigid turn-taking sequence.</li>
+          <li><strong>Support for Others —</strong> Emotions are explicitly expressed to show understanding. Feminine speakers focus on the <em>relationship level</em> of talk, using intensive adverbs ("That's <em>really</em> exciting!") and probing questions.</li>
+          <li><strong>Conversational "Maintenance Work" —</strong> Active, deliberate efforts to sustain conversation and include others ("How was your day?", "Do you have anything to add?").</li>
+          <li><strong>Responsiveness —</strong> Highly responsive through eye contact, nodding, and verbal affirmations ("Tell me more," "That's interesting"). Affirms others.</li>
+          <li><strong>Personal, Concrete Style —</strong> Heavy reliance on personal disclosures, specific details, anecdotes, and concrete reasoning to cultivate a personal tone.</li>
+          <li><strong>Tentativeness —</strong> Using verbal hedges ("I kind of feel..."), qualifiers ("I'm probably not the best judge, but..."), and tag questions ("That was a good movie, wasn't it?"). Leaves the door open for others.</li>
+        </ol>
+      </div>
+    </div>
+
+    <!-- Masculine details -->
+    <div class="block">
+      <div class="block-head">
+        <span class="block-symbol">▲</span>
+        <h3 class="block-title">Masculine Speech Styles — The Six Features</h3>
+      </div>
+      <div class="block-body">
+        <ol class="nlist">
+          <li><strong>Establishing Status &amp; Control —</strong> Achieved by asserting authority, telling jokes, challenging others, and using frequent "I-references." Masculine speakers generally avoid disclosing personal vulnerability. They often exhibit knowledge by <em>giving advice</em>, which feminine speakers may interpret as a claim of superiority.</li>
+          <li><strong>Instrumentality —</strong> Using speech to accomplish instrumental objectives: problem-solving, discovering facts, suggesting solutions.</li>
+          <li><strong>Conversational Command —</strong> In most face-to-face and digital contexts, men tend to talk more often and at greater length than women. They are more likely to interrupt to take control, challenge a speaker, or reroute the topic. Within masculine norms, rerouting interruptions are considered normal and good-natured.</li>
+          <li><strong>Direct &amp; Assertive —</strong> Speech is typically more forceful, absolute, and authoritative. To someone using feminine rules, this absolute directness can feel like it closes off conversation.</li>
+          <li><strong>Abstract Communication —</strong> Men frequently speak in broad, general terms distanced from personal feelings and concrete lived experiences.</li>
+          <li><strong>Less Emotionally Responsive —</strong> Men give fewer responsive signals, relying on "minimal response cues" like "yeah" or "umhmm." Masculine rules often view expressing sympathy as condescending and disclosing personal problems as dangerous vulnerability.</li>
+        </ol>
+      </div>
+    </div>
+
+    <!-- The major clash -->
+    <div class="block">
+      <div class="block-head">
+        <span class="block-symbol">⚡</span>
+        <h3 class="block-title">The Major Clash</h3>
+      </div>
+      <div class="block-body">
+        <div class="pullquote" style="margin-top: 0;">
+          When a woman shares a problem to get emotional support, a man often responds with a concrete solution. She feels her emotions are being disregarded, while he genuinely believes he is showing support in the way he was taught.
+          <span class="pullquote-cite">— The Instrumentality Mismatch</span>
+        </div>
+      </div>
+    </div>
+
+    <a href="#top" class="back-top">↑ Back to top</a>
+  </section>
+
+  <!-- ============ SECTION 04: INCLUSION ============ -->
+  <section class="section" id="inclusion">
+    <div class="section-marker">
+      <span class="marker-num">04</span>
+      <span class="marker-label">Chapter Four · Diversity, Equity &amp; Inclusion</span>
+    </div>
+    <h2 class="section-title">Gender, Diversity &amp; <em>Inclusion</em></h2>
+    <p class="section-intro">
+      Equality is the law. Diversity is the demographics. Inclusion is the feeling.
+      Modern workplaces need all three — but they are not the same thing.
+    </p>
+
+    <div class="pullquote">
+      None of us is as good as all of us.
+      <span class="pullquote-cite">— Ray Kroc · McDonald's Corporate Motto</span>
+    </div>
+
+    <!-- Equality vs Diversity vs Inclusion -->
+    <div class="block">
+      <div class="block-head">
+        <span class="block-symbol">§</span>
+        <h3 class="block-title">Equality vs. Diversity vs. Inclusion</h3>
+      </div>
+      <div class="block-body">
+        <p class="lead">Understanding the distinction between these three core concepts is critical for modern workplaces.</p>
+        <div class="trio">
+          <div class="duo-card accent-teal">
+            <div class="duo-label">Concept 01</div>
+            <div class="duo-title">Equality</div>
+            <p class="duo-text"><strong>Definition:</strong> Providing equal opportunities to everyone and protecting people from being discriminated against.</p>
+            <p class="duo-text" style="margin-top: 0.5rem;"><strong>Function:</strong> Acts against discrimination.</p>
+          </div>
+          <div class="duo-card accent-teal">
+            <div class="duo-label">Concept 02</div>
+            <div class="duo-title">Diversity</div>
+            <p class="duo-text"><strong>Definition:</strong> Recognizing, respecting, and valuing differences in people — identity and cognitive differences.</p>
+            <p class="duo-text" style="margin-top: 0.5rem;"><strong>Function:</strong> Recognizes and respects differences.</p>
+          </div>
+          <div class="duo-card accent-teal">
+            <div class="duo-label">Concept 03</div>
+            <div class="duo-title">Inclusion</div>
+            <p class="duo-text"><strong>Definition:</strong> The extent to which someone feels valued, included, empowered, and engaged at work.</p>
+            <p class="duo-text" style="margin-top: 0.5rem;"><strong>Function:</strong> Satisfies need for belongingness AND uniqueness.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Evolution -->
+    <div class="block">
+      <div class="block-head">
+        <span class="block-symbol">§</span>
+        <h3 class="block-title">The Evolution of Diversity</h3>
+      </div>
+      <div class="block-body">
+        <div class="duo">
+          <div class="duo-card accent-teal">
+            <div class="duo-label">1980s</div>
+            <div class="duo-title">Original Focus</div>
+            <p class="duo-text">"Diversity" referred mainly to changing demographic characteristics of the labor force — race, ethnicity, and gender.</p>
+          </div>
+          <div class="duo-card accent-teal">
+            <div class="duo-label">Today</div>
+            <div class="duo-title">Modern Scope</div>
+            <p class="duo-text">Encompasses religious/political beliefs, education, socioeconomic background, sexual orientation, geography, language, and value systems.</p>
+          </div>
+        </div>
+        <div class="takeaway" style="margin-top: 2rem;">
+          <div class="takeaway-text">
+            <strong>The Trap of Representational Diversity:</strong> Early efforts focused purely on hiring people from underrepresented groups. Result? Women and minorities were hired but seldom progressed, and turnover was high. <em>Merely hiring people is not sufficient — you must have inclusion to maintain diversity.</em>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Key Terminology -->
+    <div class="block">
+      <div class="block-head">
+        <span class="block-symbol">§</span>
+        <h3 class="block-title">Key Terminology</h3>
+      </div>
+      <div class="block-body">
+        <div class="deflist">
+          <div class="deflist-item">
+            <div class="deflist-term">Equal Employment Opportunity (EEO)</div>
+            <div class="deflist-def">A public, <em>passive</em> statement that an employer will not discriminate. Ensures equal consideration for qualified applicants but does NOT mandate preferential hiring.</div>
+          </div>
+          <div class="deflist-item">
+            <div class="deflist-term">Affirmative Action (AA)</div>
+            <div class="deflist-def">An <em>active</em> statement and process where an employer conducts outreach to find and attract qualified applicants from historically excluded groups. Does NOT require hiring unqualified individuals.</div>
+          </div>
+          <div class="deflist-item">
+            <div class="deflist-term">Valuing Diversity</div>
+            <div class="deflist-def">Activities or procedures intended to positively highlight the uniqueness of various groups (recognizing holidays or religious breaks of different faiths).</div>
+          </div>
+          <div class="deflist-item">
+            <div class="deflist-term">Managing Diversity</div>
+            <div class="deflist-def">Planned, systematic programs designed to improve interaction among diverse people and turn diversity into an asset and source of innovation.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Why now -->
+    <div class="block">
+      <div class="block-head">
+        <span class="block-symbol">§</span>
+        <h3 class="block-title">Why Is Diversity Important <em>Now</em>?</h3>
+      </div>
+      <div class="block-body">
+        <p class="lead">The contemporary focus on D&amp;I is driven by major global work trends.</p>
+        <ol class="nlist">
+          <li><strong>Globalization —</strong> Organizations operate internationally more than ever. National boundaries are more permeable (e.g., the EU), managers travel across borders, and employees collaborate worldwide.</li>
+          <li><strong>Growth of Service Work —</strong> Unlike manufacturing, service providers interact directly with consumers. Effective service requires understanding and communicating with a diverse customer base.</li>
+          <li><strong>Electronic Technology Revolution —</strong> 24/7 communication crosses geographic, time, and language zones. The lack of visual, vocal, and body language cues in email heavily increases the risk of cultural misunderstandings.</li>
+          <li><strong>Team-Based Work Organizations —</strong> Work is shifting from individual jobs to short-term or self-managing teams. Cross-functional teams deliberately mix different skill sets.</li>
+        </ol>
+      </div>
+    </div>
+
+    <!-- 8 Steps -->
+    <div class="block">
+      <div class="block-head">
+        <span class="block-symbol">§</span>
+        <h3 class="block-title">8 Steps to Create an Inclusive Business Culture</h3>
+      </div>
+      <div class="block-body">
+        <ol class="nlist">
+          <li><strong>Gather Data —</strong> Track where gender diversity has and hasn't been achieved. Calculate percentage of women at each level and compare turnover rates between men and women.</li>
+          <li><strong>Frame as a Business Opportunity —</strong> Present D&amp;I not just as a social issue, but as a core business opportunity to generate positive organizational change.</li>
+          <li><strong>Measure Engagement —</strong> Use surveys to measure the degree to which employees feel valued and belong. Identify if women are less engaged than men in specific functions.</li>
+          <li><strong>Understand Causes of Disengagement —</strong> Use focus groups to dig deeper. Do women feel excluded from informal networks? Is there an "unconscious preference" for masculine ways of achieving results?</li>
+          <li><strong>Provide Awareness Training —</strong> Train managers on why inclusion is good for business. Focus on appreciating the value of both masculine AND feminine approaches to work in both men and women.</li>
+          <li><strong>Coach Behaviors —</strong> Coach women to speak up and ask for challenging opportunities, and explicitly coach men to respect these behaviors.</li>
+          <li><strong>Hold People Accountable —</strong> Establish rewards for inclusive behavior and consequences for exclusionary behavior. Reward leaders who mentor and sponsor fairly.</li>
+          <li><strong>Measure &amp; Celebrate Progress —</strong> Continuously track metrics. Are women more engaged? Is retention up? Are more women reaching upper levels?</li>
+        </ol>
+      </div>
+    </div>
+
+    <a href="#top" class="back-top">↑ Back to top</a>
+  </section>
+
+  <!-- ============ SECTION 05: LEADERSHIP ============ -->
+  <section class="section" id="leadership">
+    <div class="section-marker">
+      <span class="marker-num">05</span>
+      <span class="marker-label">Chapter Five · The Labyrinth</span>
+    </div>
+    <h2 class="section-title">Gender &amp; <em>Leadership</em></h2>
+    <p class="section-intro">
+      The barrier isn't a single glass ceiling at the top — it's a labyrinth of walls, dead ends, and
+      detours stretching the length of every woman's career.
+    </p>
+
+    <!-- Current Landscape -->
+    <div class="block">
+      <div class="block-head">
+        <span class="block-symbol">§</span>
+        <h3 class="block-title">The Current Landscape</h3>
+      </div>
+      <div class="block-body">
+        <div class="stat-block">
+          <div class="stat">11%</div>
+          <div class="stat-block-text">As of June 2025, only <strong>55 female CEOs</strong> run Fortune 500 businesses — representing just 11% of the total. Women remain severely underrepresented in the upper echelons of corporate leadership.</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Glass Ceiling vs Labyrinth -->
+    <div class="block">
+      <div class="block-head">
+        <span class="block-symbol">§</span>
+        <h3 class="block-title">The Glass Ceiling vs. The Leadership Labyrinth</h3>
+      </div>
+      <div class="block-body">
+        <div class="duo">
+          <div class="duo-card accent-gold">
+            <div class="duo-label">Old Metaphor (1986)</div>
+            <div class="duo-title">The Glass Ceiling</div>
+            <p class="duo-text">An invisible barrier preventing women from ascending into elite leadership positions.</p>
+            <p class="duo-text" style="margin-top: 0.5rem;"><strong>Limitation:</strong> Eagly and Carli (2007) argue this metaphor is flawed because it implies women have equal access to lower positions until they suddenly hit one impassable barrier.</p>
+          </div>
+          <div class="duo-card accent-rust">
+            <div class="duo-label">New Metaphor</div>
+            <div class="duo-title">The Leadership Labyrinth</div>
+            <p class="duo-text">A more accurate conceptualization of barriers women face throughout their <em>entire</em> leadership journey — not just at the top.</p>
+            <p class="duo-text" style="margin-top: 0.5rem;">A global phenomenon where women are disproportionately concentrated in lower-level, lower-authority positions.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Three Explanations -->
+    <div class="block">
+      <div class="block-head">
+        <span class="block-symbol">§</span>
+        <h3 class="block-title">3 Explanations for the Leadership Labyrinth</h3>
+      </div>
+      <div class="block-body">
+
+        <!-- Explanation 1 -->
+        <div style="margin: 2rem 0; padding: 1.5rem; background: var(--paper-deep); border-top: 4px solid var(--gold);">
+          <div style="font-family: 'JetBrains Mono', monospace; font-size: 0.75rem; letter-spacing: 0.2em; color: var(--rust); margin-bottom: 0.5rem;">EXPLANATION 01</div>
+          <h4 style="font-family: 'Fraunces', serif; font-size: 1.6rem; font-weight: 700; margin-bottom: 1rem;">Differences in Human Capital Investment</h4>
+          <p style="font-style: italic; margin-bottom: 1rem; color: var(--muted);">The argument that women have less investment in education, training, and work experience.</p>
+          <ul class="blist">
+            <li><strong>Education &amp; The "Pipeline":</strong> Sometimes called a "pipeline problem," assuming a dearth of qualified women. However, data shows women are in the pipeline — but the pipeline is "leaking."</li>
+            <li><strong>Training &amp; Mentorship:</strong> Despite occupying over half of management positions, women receive fewer developmental opportunities. They face greater barriers to establishing effective, informal mentor relationships.</li>
+            <li><strong>Work Experience:</strong> Women often have less continuous work experience and more career interruptions, largely because they assume significantly more domestic responsibilities.</li>
+            <li><strong>The Glass Cliff:</strong> When women are promoted to leadership, they are more likely to be placed on a "glass cliff" — appointed to risky situations when an organization is already failing.</li>
+          </ul>
+        </div>
+
+        <!-- Explanation 2 -->
+        <div style="margin: 2rem 0; padding: 1.5rem; background: var(--paper-deep); border-top: 4px solid var(--rust);">
+          <div style="font-family: 'JetBrains Mono', monospace; font-size: 0.75rem; letter-spacing: 0.2em; color: var(--rust); margin-bottom: 0.5rem;">EXPLANATION 02</div>
+          <h4 style="font-family: 'Fraunces', serif; font-size: 1.6rem; font-weight: 700; margin-bottom: 1rem;">Differences in Leadership Styles &amp; Effectiveness</h4>
+          <p style="font-style: italic; margin-bottom: 1rem; color: var(--muted);">The notion that women lead differently and are therefore less effective in traditional elite roles.</p>
+          <ul class="blist">
+            <li><strong>Style Differences:</strong> Research shows women are not less task-oriented than men. The primary difference is that women tend to lead in a more democratic or participative manner.</li>
+            <li><strong>Effectiveness:</strong> Overall, men and women are equally effective leaders — but effectiveness changes based on gender congruence with the role.</li>
+          </ul>
+          <div class="duo" style="margin-top: 1rem;">
+            <div class="duo-card accent-rust" style="background: var(--paper);">
+              <div class="duo-label">Less Effective In</div>
+              <p class="duo-text">Highly masculinized roles (e.g., military), or when supervising mostly male subordinates or being rated by mostly male raters.</p>
+            </div>
+            <div class="duo-card accent-olive" style="background: var(--paper);">
+              <div class="duo-label">More Effective In</div>
+              <p class="duo-text">Education, government, social services, and middle management — where communal and interpersonal skills are valued.</p>
+            </div>
+          </div>
+          <p style="margin-top: 1rem;"><strong>Self-Promotion:</strong> Women are less likely to promote themselves for leadership. They often take informal roles and use terms like "facilitator" or "organizer" rather than "leader."</p>
+        </div>
+
+        <!-- Explanation 3 -->
+        <div style="margin: 2rem 0; padding: 1.5rem; background: var(--paper-deep); border-top: 4px solid var(--plum);">
+          <div style="font-family: 'JetBrains Mono', monospace; font-size: 0.75rem; letter-spacing: 0.2em; color: var(--rust); margin-bottom: 0.5rem;">EXPLANATION 03</div>
+          <h4 style="font-family: 'Fraunces', serif; font-size: 1.6rem; font-weight: 700; margin-bottom: 1rem;">Prejudice &amp; Discrimination</h4>
+          <p style="font-style: italic; margin-bottom: 1rem; color: var(--muted);">Gender biases stemming from the stereotyped expectation that "women take care and men take charge."</p>
+          <ul class="blist">
+            <li><strong>Selection Bias:</strong> When male leaders make promotion decisions, gender stereotypes often lead them to favor male candidates who possess characteristics similar to their own.</li>
+            <li><strong>The Cross-Pressure Trap:</strong> Women in leadership face conflicting expectations. They are expected to be tough and masculine as leaders, but not "too manly" as women.</li>
+            <li><strong>Harsh Evaluation:</strong> These opposing expectations lead to the perception that women are less qualified. If a woman is highly effective and tough, she is often harshly evaluated for not being "female enough."</li>
+          </ul>
+          <div class="pullquote" style="margin: 1.5rem 0 0;">
+            She was the best man for the job.
+            <span class="pullquote-cite">— Margaret Thatcher's son · on her breaking the glass ceiling</span>
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+    <a href="#top" class="back-top">↑ Back to top</a>
+  </section>
+
+  <!-- ============ FINAL SUMMARY ============ -->
+  <section class="section" style="border-bottom: none;">
+    <div class="section-marker">
+      <span class="marker-num" style="color: var(--ink);">∞</span>
+      <span class="marker-label">Final Synthesis · Five Threads, One Story</span>
+    </div>
+    <h2 class="section-title">The <em>Throughline</em></h2>
+    <p class="section-intro">
+      Across environment, communication, inclusion, and leadership — the same pattern repeats.
+      Gender is not a footnote; it's a structural variable shaping who speaks, who consumes,
+      who leads, and who pays the cost.
+    </p>
+
+    <div class="summary-grid">
+      <div class="summary-card">
+        <h4>The Environment Is Gendered</h4>
+        <p>Consumption patterns aren't neutral. Marketing weaponizes gender norms, and environmental damage hurts women disproportionately.</p>
+      </div>
+      <div class="summary-card">
+        <h4>Language Builds Reality</h4>
+        <p>Male generic language doesn't include — it erases. Naming creates awareness; renaming creates change.</p>
+      </div>
+      <div class="summary-card">
+        <h4>We Speak Different Dialects</h4>
+        <p>Feminine talk builds relationships; masculine talk asserts status. Neither is wrong — but the mismatch causes real conflict.</p>
+      </div>
+      <div class="summary-card">
+        <h4>Inclusion ≠ Hiring</h4>
+        <p>Representational diversity without inclusion just produces high turnover. People stay where they feel valued.</p>
+      </div>
+      <div class="summary-card">
+        <h4>The Labyrinth, Not the Ceiling</h4>
+        <p>Women don't hit one barrier at the top — they navigate walls and dead ends throughout their entire career.</p>
+      </div>
+      <div class="summary-card">
+        <h4>Structure Over Individuals</h4>
+        <p>Whether environment or leadership: the gender lens reveals that "individual choice" is always shaped by societal structure.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ FOOTER ============ -->
+  <footer class="footer">
+    <div class="footer-line"></div>
+    <p>End of Volume · Five Chapters Reviewed · Gender Studies Field Notes</p>
+    <p style="margin-top: 0.5rem; opacity: 0.6;">Compiled May 2026</p>
+  </footer>
+
+</div>
+
+</body>
+</html>
